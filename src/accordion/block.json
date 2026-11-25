@@ -20,10 +20,7 @@
 				"headerLetterSpacing": "normal"
 			}
 		},
-		"headingTag": {
-			"type": "string",
-			"default": "h3"
-		},
+		"headingTag": { "type": "string", "default": "h3" },
 		"textColor": {
 			"type": "object",
 			"default": {
@@ -68,61 +65,34 @@
 				"left": "8px"
 			}
 		},
-		"accordionGap": {
-			"type": "string",
-			"default": "24px"
-		},
-		"contentSpacing": {
-			"type": "string",
-			"default": "8px"
-		},
+		"accordionGap": { "type": "string", "default": "24px" },
+		"contentSpacing": { "type": "string", "default": "8px" },
 		"customAccordionIcons": {
 			"type": "object",
-			"default": {
-				"openId": 0,
-				"closeId": 0,
-				"openUrl": "",
-				"closeUrl": ""
-			}
+			"default": { "openId": 0, "closeId": 0, "openUrl": "", "closeUrl": "" }
 		},
 		"defaultAccordionIcons": {
 			"type": "object",
-			"default": {
-				"openId": 2,
-				"closeId": 7
-			}
+			"default": { "openId": 2, "closeId": 7 }
 		},
-		"iconType": {
-			"type": "string",
-			"default": "default"
-		},
+		"iconType": { "type": "string", "default": "default" },
 		"iconColor": {
 			"type": "object",
-			"default": {
-				"normal": "#000000",
-				"active": "#000000"
-			}
+			"default": { "normal": "#000000", "active": "#000000" }
 		},
-		"iconSize": {
-			"type": "string",
-			"default": "24px"
-		},
-		"multiple": {
-			"type": "boolean",
-			"default": true
-		}
+		"iconSize": { "type": "string", "default": "24px" },
+		"multiple": { "type": "boolean", "default": true },
+		"headingTextAlign": { "type": "string", "default": "left" }
 	},
 	"providesContext": {
 		"headingTag": "headingTag",
 		"defaultAccordionIcons": "defaultAccordionIcons",
 		"customAccordionIcons": "customAccordionIcons",
 		"iconType": "iconType",
-		"iconColor": "iconColor"
+		"iconColor": "iconColor",
+		"headingTextAlign": "headingTextAlign"
 	},
-	"supports": {
-		"html": false,
-		"inserter": true
-	},
+	"supports": { "html": false, "inserter": true },
 	"textdomain": "my-custom-blocks",
 	"editorStyle": "file:./index.css",
 	"editorScript": "file:./index.js",

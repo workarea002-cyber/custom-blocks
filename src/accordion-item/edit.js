@@ -3,7 +3,7 @@
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-i18n/
  */
-import { __ } from "@wordpress/i18n";
+import { useSelect } from "@wordpress/data";
 
 /**
  * React hook that is used to mark the block wrapper element.
@@ -18,6 +18,7 @@ import {
 } from "@wordpress/block-editor";
 import { useEffect } from "react";
 import { Icons } from "../accordion/constants";
+import metadata from "./block.json";
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -47,8 +48,8 @@ const Icon = ({ type, url, className }) => {
 export default function Edit({ attributes, setAttributes, context, clientId }) {
 	const {
 		headingContent,
+		headingTextAlign,
 		headTag,
-		allowedBlocks,
 		accordionIcon,
 		iconType,
 		blockId,
@@ -59,23 +60,40 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 		customAccordionIcons: customIconContext,
 		iconType: iconTypeContext,
 		headingTag: headingTagContext,
+		headingTextAlign: headingTextAlignContext
 	} = context;
+
+	const hasDuplicateBlockId = useSelect((select) => {
+		if (!blockId) return false;
+
+		const getAllBlocks = (blocks) => blocks.flatMap((block) => [
+			block, ...getAllBlocks(block.innerBlocks || [])
+		])
+
+		const allBlocks = getAllBlocks(select("core/block-editor").getBlocks())
+
+		return allBlocks.some((block) => block.clientId !== clientId && block.attributes?.blockId === blockId)
+	}, [blockId, clientId])
+
+	useEffect(() => {
+		if (!blockId || hasDuplicateBlockId) {
+			setAttributes({ blockId: clientId });
+		}
+	}, [blockId, clientId, hasDuplicateBlockId]);
 
 	useEffect(() => {
 		let openUrl, closeUrl;
-
-		if (!blockId) {
-			setAttributes({ blockId: clientId });
-		}
 
 		if (headTag !== headingTagContext) {
 			setAttributes({ headTag: headingTagContext });
 		}
 
 		if (iconType !== iconTypeContext) {
-			setAttributes({
-				iconType: iconTypeContext,
-			});
+			setAttributes({ iconType: iconTypeContext });
+		}
+
+		if (headingTextAlign !== headingTextAlignContext) {
+			setAttributes({ headingTextAlign: headingTextAlignContext });
 		}
 
 		if (iconTypeContext === "custom") {
@@ -99,16 +117,22 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 			});
 		}
 	}, [
-		iconTypeContext,
+		headTag,
 		headingTagContext,
+		iconType,
+		iconTypeContext,
+		accordionIcon,
+		headingTextAlign,
+		headingTextAlignContext,
 		defaultIconContext.openId,
 		defaultIconContext.closeId,
 		customIconContext.openUrl,
 		customIconContext.closeUrl,
+		setAttributes,
 	]);
 
 	const innerBlockProps = useInnerBlocksProps({
-		allowedBlocks,
+		allowedBlocks: metadata.allowedBlocks,
 		className: "inner-wrapper",
 		template: [["core/paragraph", { placeholder: "Add your text..." }]],
 		defaultBlock: {

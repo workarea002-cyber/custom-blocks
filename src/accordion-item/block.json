@@ -10,40 +10,20 @@
 	"description": "Example block scaffolded with Create Block tool.",
 	"example": {},
 	"attributes": {
-		"headingTextAlign": {
-			"type": "string"
-		},
+		"headingTextAlign": { "type": "string" },
 		"headingContent": {
 			"type": "rich-text",
 			"source": "rich-text",
 			"selector": ".heading"
 		},
-		"headTag": {
-			"type": "string",
-			"default": ""
-		},
+		"headTag": { "type": "string", "default": "" },
 		"accordionIcon": {
 			"type": "object",
-			"default": {
-				"openUrl": "",
-				"closeUrl": ""
-			}
+			"default": { "openUrl": "", "closeUrl": "" }
 		},
-		"iconType": {
-			"type": "string",
-			"default": ""
-		},
-		"iconColor": {
-			"type": "object",
-			"default": {
-				"fill": "",
-				"stroke": ""
-			}
-		},
-		"blockId": {
-			"type": "string",
-			"default": ""
-		}
+		"iconType": { "type": "string", "default": "" },
+		"iconColor": { "type": "object", "default": { "fill": "", "stroke": "" } },
+		"blockId": { "type": "string", "default": "" }
 	},
 	"allowedBlocks": ["core/paragraph", "core/image", "core/list"],
 	"supports": {
@@ -56,7 +36,8 @@
 		"customAccordionIcons",
 		"iconType",
 		"headingTag",
-		"iconColor"
+		"iconColor",
+		"headingTextAlign"
 	],
 	"textdomain": "my-custom-blocks",
 	"editorScript": "file:./index.js"

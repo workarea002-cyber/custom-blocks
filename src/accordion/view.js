@@ -4,14 +4,14 @@ document.addEventListener("DOMContentLoaded", () => {
 	);
 
 	// ResizeObserver to adjust height if content changes
-	const ro = new ResizeObserver((entries) => {
+	const resizeObserver = new ResizeObserver((entries) => {
 		entries.forEach((entry) => {
 			const content = entry.target;
 			const item = content.closest(".show-text");
 
 			// Only update if this accordion item is open
 			if (item) {
-				content.style.maxHeight = content.scrollHeight + "px";
+				content.style.maxHeight = `${content.scrollHeight}px`;
 			}
 		});
 	});
@@ -21,25 +21,29 @@ document.addEventListener("DOMContentLoaded", () => {
 		const items = accordion.querySelectorAll(
 			".wp-block-custom-blocks-accordion-item",
 		);
+		// Keep navigation within this accordion
+		const triggers = accordion.querySelectorAll(".accordion-trigger");
 
 		items.forEach((item, index) => {
 			const trigger = item.querySelector(".accordion-trigger");
 			const content = item.querySelector(".accordion-content");
 
+			if (!trigger || !content) return;
+
 			// Observe all accordion contents
-			ro.observe(content);
+			resizeObserver.observe(content);
 
 			// first open one
 			if (index === 0) {
 				item.classList.toggle("show-text");
 				trigger.setAttribute("aria-expanded", "true");
-				content.style.maxHeight = content.scrollHeight + "px";
+				content.style.maxHeight = `${content.scrollHeight}px`;
 			} else {
 				trigger.setAttribute("aria-expanded", "false");
 				content.style.maxHeight = "0px";
 			}
 
-			// Click event
+			// Native buttons already handle click, Enter, and Space.
 			trigger.addEventListener("click", () => {
 				if (multiple) {
 					toggleMultiAccordion(item, trigger, content);
@@ -49,72 +53,59 @@ document.addEventListener("DOMContentLoaded", () => {
 			});
 
 			// keyboard event
-			trigger.addEventListener("keydown", (e) => {
-				const key = e.key;
-
-				if (key === " " || key === "Enter") {
-					e.preventDefault();
-					if (multiple) {
-						toggleMultiAccordion(item, trigger, content);
-					} else {
-						toggleSingleAccordion(item, items, trigger, content);
-					}
-				}
-
-				if (key === "ArrowDown") {
-					e.preventDefault();
+			trigger.addEventListener("keydown", (event) => {
+				if (event.key === "ArrowDown") {
+					event.preventDefault();
 					focusItem(index + 1);
 				}
 
-				if (key === "ArrowUp") {
-					e.preventDefault();
+				if (event.key === "ArrowUp") {
+					event.preventDefault();
 					focusItem(index - 1);
 				}
 			});
-
-			function focusItem(targetIndex) {
-				const triggers = document.querySelectorAll(".accordion-trigger");
-				if (targetIndex >= 0 && targetIndex < triggers.length) {
-					triggers[targetIndex].focus();
-				}
-			}
 		});
+
+		function focusItem(targetIndex) {
+			if (targetIndex >= 0 && targetIndex < triggers.length) {
+				triggers[targetIndex].focus();
+			}
+		}
 	});
 
 	function toggleMultiAccordion(item, trigger, content) {
 		const isOpen = trigger.getAttribute("aria-expanded") === "true";
 
-		trigger.setAttribute("aria-expanded", !isOpen);
+		trigger.setAttribute("aria-expanded", String(!isOpen));
 		item.classList.toggle("show-text", !isOpen);
 
-		if (!isOpen) {
-			content.style.maxHeight = content.scrollHeight + "px";
-		} else {
-			content.style.maxHeight = "0px";
-		}
+		content.style.maxHeight = isOpen
+			? "0px"
+			: `${content.scrollHeight}px`;
 	}
+
 
 	function toggleSingleAccordion(item, items, trigger, content) {
 		const isOpen = trigger.getAttribute("aria-expanded") === "true";
 
-		trigger.setAttribute("aria-expanded", !isOpen);
+		trigger.setAttribute("aria-expanded", String(!isOpen));
 		item.classList.toggle("show-text", !isOpen);
 
 		items.forEach((newItem) => {
-			if (newItem !== item) {
-				const newTrigger = newItem.querySelector(".accordion-trigger");
-				const newContent = newItem.querySelector(".accordion-content");
+			if (newItem === item) return;
 
-				newItem.classList.remove("show-text");
-				newTrigger.setAttribute("aria-expanded", "false");
-				newContent.style.maxHeight = "0px";
-			}
+			const newTrigger = newItem.querySelector(".accordion-trigger");
+			const newContent = newItem.querySelector(".accordion-content");
+
+			if (!newTrigger || !newContent) return;
+
+			newItem.classList.remove("show-text");
+			newTrigger.setAttribute("aria-expanded", "false");
+			newContent.style.maxHeight = "0px";
 		});
 
-		if (!isOpen) {
-			content.style.maxHeight = content.scrollHeight + "px";
-		} else {
-			content.style.maxHeight = "0px";
-		}
+		content.style.maxHeight = isOpen
+			? "0px"
+			: `${content.scrollHeight}px`;
 	}
 });

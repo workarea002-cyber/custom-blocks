@@ -26,7 +26,7 @@ const Icon = ({ type, url, className }) => {
 };
 
 export default function save({ attributes }) {
-	const { headTag, headingContent, accordionIcon, iconType, blockId } =
+	const { headTag, headingContent, headingTextAlign, accordionIcon = {}, iconType, blockId } =
 		attributes;
 
 	const TagName = headTag || "h3";
@@ -44,16 +44,19 @@ export default function save({ attributes }) {
 						tagName="span"
 						className="heading"
 						value={headingContent}
+						style={{
+							textAlign: headingTextAlign || "left"
+						}}
 					/>
 					<span className="accordion-icon-wrap">
 						<Icon
 							type={iconType}
-							url={accordionIcon.openUrl}
+							url={accordionIcon.openUrl || ""}
 							className="open-icon"
 						/>
 						<Icon
 							type={iconType}
-							url={accordionIcon.closeUrl}
+							url={accordionIcon.closeUrl || ""}
 							className="close-icon"
 						/>
 					</span>

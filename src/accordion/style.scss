@@ -44,6 +44,7 @@
 
 				.heading {
 					display: block;
+					width: 100%;
 					font: inherit;
 					font-size: var(--accordion-heading-fontsize);
 					font-weight: var(--accordion-heading-fontweight);
@@ -114,6 +115,9 @@
 
 			.inner-wrapper > * {
 				margin: 0;
+			}
+
+			.inner-wrapper > *:not(:last-child) {
 				margin-bottom: var(--accordion-content-spacing, 8px);
 			}
 		}
@@ -121,11 +125,19 @@
 
 	.wp-block-custom-blocks-accordion-item.show-text {
 		.accordion-header-wrap {
-			background-color: var(--accordion-active-bg);
-			color: var(--accordion-active-header-color);
-
 			.accordion-trigger {
+				background-color: var(--accordion-active-bg);
+				color: var(--accordion-active-header-color);
+
 				.accordion-icon-wrap {
+					.open-icon {
+						display: none;
+					}
+
+					.close-icon {
+						display: flex;
+					}
+
 					.open-icon,
 					.close-icon {
 						svg {
@@ -141,14 +153,6 @@
 								stroke: var(--accordion-icon-active-color, #000000);
 							}
 						}
-					}
-
-					.open-icon {
-						display: none;
-					}
-
-					.close-icon {
-						display: flex;
 					}
 				}
 			}

@@ -26,8 +26,9 @@
 					}
 				}
 			}
-			.accordion-trigger:focus {
-				outline: none;
+			.accordion-trigger:focus-visible {
+				outline: 2px solid var(--wp-admin-theme-color, #007cba);
+				outline-offset: -2px;
 			}
 		}
 		.accordion-content {
@@ -47,10 +48,6 @@
 	button {
 		justify-content: center;
 	}
-}
-
-.components-base-control {
-	margin-bottom: 0 !important;
 }
 
 // Side bar icons
@@ -79,27 +76,34 @@
 	}
 }
 
-.components-popover__content {
-	padding: 16px;
+.accordion-icon-popover {
+	.components-base-control {
+		margin-bottom: 0 !important;
+	}
 
-	.components-flex {
-		width: 305px;
+	.components-popover__content {
+		padding: 16px;
 
-		.span-svg {
-			width: 24px;
-			height: 24px;
+		.components-flex {
+			width: 305px;
+			max-width: min(305px, calc(100vw - 48px));
 
-			svg {
-				> path {
-					fill: #000000;
-				}
-				> path[stroke] {
-					fill: none;
-					stroke: #000000;
-				}
-				> circle[stroke] {
-					fill: none;
-					stroke: #000000;
+			.span-svg {
+				width: 24px;
+				height: 24px;
+
+				svg {
+					> path {
+						fill: #000000;
+					}
+					> path[stroke] {
+						fill: none;
+						stroke: #000000;
+					}
+					> circle[stroke] {
+						fill: none;
+						stroke: #000000;
+					}
 				}
 			}
 		}
