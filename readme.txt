@@ -1,55 +1,63 @@
 === My Custom Blocks ===
-Contributors:      The WordPress Contributors
-Tags:              block
-Tested up to:      6.7
-Stable tag:        0.1.0
+Contributors:      
+Tags:              block, gutenberg, editor, accordion
+Tested up to:      7.1.5
+Stable tag:        0.2.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Example block scaffolded with Create Block tool.
+A collection of customizable and accessible Gutenberg blocks for building flexible WordPress websites.
 
 == Description ==
 
-This is the long description. No limit, and you can use Markdown (as well as in the following sections).
+My Custom Blocks is a growing collection of Gutenberg blocks designed to help you create flexible, modern, and engaging WordPress websites directly from the block editor.
 
-For backwards compatibility, if this section is missing, the full length of the short description will be used, and
-Markdown parsed.
+The plugin focuses on providing useful blocks with customizable settings, styling options, and an easy-to-use editing experience.
+
+= Available Blocks =
+
+    Accordion – Create expandable content sections with customizable headings, icons, colors, typography, and layout settings.
+
+More blocks and features may be added in future releases.
 
 == Installation ==
 
-This section describes how to install the plugin and get it working.
-
-e.g.
-
-1. Upload the plugin files to the `/wp-content/plugins/my-custom-blocks` directory, or install the plugin through the WordPress plugins screen directly.
-1. Activate the plugin through the 'Plugins' screen in WordPress
+    1.Upload the plugin files to the /wp-content/plugins/my-custom-blocks directory, or install the plugin through the WordPress Plugins screen.
+    2.Activate the plugin through the 'Plugins' screen in WordPress.
+    3.Open any post or page in the block editor.
+    4.Search for "Accordion" in the block inserter and add it to your content.
+    5.Customize the block using the settings available in the editor sidebar.
 
 
 == Frequently Asked Questions ==
 
-= A question that someone might have =
+= Which blocks are currently included? =
 
-An answer to that question.
+The plugin currently includes an Accordion block and its nested Accordion Item block.
 
-= What about foo bar? =
+= Can I customize the appearance of the blocks? =
 
-Answer to foo bar dilemma.
+Yes. The Accordion block provides controls for colors, icons, spacing, typography, and other layout settings.
+
+= Will more blocks be added? =
+
+Yes. The plugin is designed as a growing collection, with additional Gutenberg blocks planned for future releases.
+
+= Is the plugin compatible with the WordPress block editor? =
+
+Yes. The plugin is built specifically for the WordPress Gutenberg block editor.
 
 == Screenshots ==
 
-1. This screen shot description corresponds to screenshot-1.(png|jpg|jpeg|gif). Note that the screenshot is taken from
-the /assets directory or the directory that contains the stable readme.txt (tags or trunk). Screenshots in the /assets
-directory take precedence. For example, `/assets/screenshot-1.png` would win over `/tags/4.3/screenshot-1.png`
-(or jpg, jpeg, gif).
-2. This is the second screen shot
+Screenshots will be added in a future release.
 
 == Changelog ==
 
-= 0.1.0 =
-* Release
+= 0.2.0 =
 
-== Arbitrary section ==
+Initial development release.
 
-You may provide arbitrary sections, in the same format as the ones above. This may be of use for extremely complicated
-plugins where more information needs to be conveyed that doesn't fit into the categories of "description" or
-"installation." Arbitrary sections will be shown below the built-in sections outlined above.
+    Added Accordion block.
+    Added nested Accordion Item block.
+    Added customizable styling and layout controls.
+    Added custom block icons.

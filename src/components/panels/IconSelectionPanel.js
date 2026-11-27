@@ -90,6 +90,8 @@ export default function IconSelectionPanel({
                                                                     aspectRatio: "1/1",
                                                                     objectFit: "contain",
                                                                 }}
+                                                                width={50}
+                                                                height={50}
                                                                 alt="Selected custom accordion icon"
                                                             />
                                                         </Button>

@@ -16,7 +16,7 @@ import { InnerBlocks, RichText, useBlockProps } from "@wordpress/block-editor";
  */
 
 const Icon = ({ type, url, className }) => {
-	if (type === "default") {
+	if (!type || type === "default") {
 		return (
 			<span className={className} dangerouslySetInnerHTML={{ __html: url }} />
 		);

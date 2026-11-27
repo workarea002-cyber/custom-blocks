@@ -1,8 +1,3 @@
-/**
- * Retrieves the translation of text.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-i18n/
- */
 import metadata from "./block.json";
 
 /**
@@ -26,13 +21,13 @@ import {
  */
 import "./editor.scss";
 
-import ColorsPanel from "./components/panels/ColorsPanel";
-import GeneralPanel from "./components/panels/GeneralPanel";
-import SettingsPanel from "./components/panels/SettingsPanel";
-import IconSelectionPanel from "./components/panels/IconSelectionPanel";
-import IconAppearancePanel from "./components/panels/IconAppearancePanel";
-import LayoutPanel from "./components/panels/LayoutPanel";
-import TypographyPanel from "./components/panels/TypographyPanel";
+import ColorsPanel from "../components/panels/ColorsPanel";
+import GeneralPanel from "../components/panels/GeneralPanel";
+import SettingsPanel from "../components/panels/SettingsPanel";
+import IconSelectionPanel from "../components/panels/IconSelectionPanel";
+import IconAppearancePanel from "../components/panels/IconAppearancePanel";
+import LayoutPanel from "../components/panels/LayoutPanel";
+import TypographyPanel from "../components/panels/TypographyPanel";
 /**
  * The edit function describes the structure of your block in the context of the
  * editor. This represents what the editor will render when the block is used.
@@ -44,70 +39,70 @@ import TypographyPanel from "./components/panels/TypographyPanel";
 
 export default function Edit({ attributes, setAttributes }) {
 	const {
-		textColor,
-		backgroundColor,
+		textColor = {},
+		backgroundColor = {},
 		accordionGap,
-		headerPadding,
-		contentPadding,
+		headerPadding = {},
+		contentPadding = {},
 		contentSpacing,
-		borderRadius,
+		borderRadius = {},
 		customAccordionIcons,
 		defaultAccordionIcons,
 		iconType,
 		headingTag,
-		iconColor,
+		iconColor = {},
 		multiple,
-		fontSize,
+		fontSize = {},
 		iconSize,
 		headingTextAlign,
 	} = attributes;
 
-	const [themeColors] = useSettings("color.palette");
+	const [themeColors = []] = useSettings("color.palette");
 	const blockProps = useBlockProps({
 		style: {
 			// Background Color
-			"--accordion-bg": backgroundColor.bgColor,
-			"--accordion-active-bg": backgroundColor.activeBgColor,
-			"--accordion-header-bg": backgroundColor.headerBgColor,
-			"--accordion-content-bg": backgroundColor.contentBgColor,
+			"--accordion-bg": backgroundColor.bgColor || "",
+			"--accordion-active-bg": backgroundColor.activeBgColor || "",
+			"--accordion-header-bg": backgroundColor.headerBgColor || "",
+			"--accordion-content-bg": backgroundColor.contentBgColor || "",
 
 			// Text Color
-			"--accordion-header-color": textColor.headingColor,
-			"--accordion-active-header-color": textColor.activeHeadingColor,
-			"--accordion-content-color": textColor.contentColor,
+			"--accordion-header-color": textColor.headingColor || "",
+			"--accordion-active-header-color": textColor.activeHeadingColor || "",
+			"--accordion-content-color": textColor.contentColor || "",
 
 			// Spacing
-			"--accordion-gap": accordionGap,
-			"--accordion-content-spacing": contentSpacing,
+			"--accordion-gap": accordionGap || "24px",
+			"--accordion-content-spacing": contentSpacing || "8px",
 
 			// Padding
-			"--accordion-headerPadding-top": headerPadding.top,
-			"--accordion-headerPadding-right": headerPadding.right,
-			"--accordion-headerPadding-bottom": headerPadding.bottom,
-			"--accordion-headerPadding-left": headerPadding.left,
+			"--accordion-headerPadding-top": headerPadding.top || "16px",
+			"--accordion-headerPadding-right": headerPadding.right || "16px",
+			"--accordion-headerPadding-bottom": headerPadding.bottom || "16px",
+			"--accordion-headerPadding-left": headerPadding.left || "16px",
 
-			"--accordion-contentPadding-top": contentPadding.top,
-			"--accordion-contentPadding-right": contentPadding.right,
-			"--accordion-contentPadding-bottom": contentPadding.bottom,
-			"--accordion-contentPadding-left": contentPadding.left,
+			"--accordion-contentPadding-top": contentPadding.top || "16px",
+			"--accordion-contentPadding-right": contentPadding.right || "16px",
+			"--accordion-contentPadding-bottom": contentPadding.bottom || "16px",
+			"--accordion-contentPadding-left": contentPadding.left || "16px",
 
 			// Border
-			"--accordion-radius-top": borderRadius.top,
-			"--accordion-radius-right": borderRadius.right,
-			"--accordion-radius-bottom": borderRadius.bottom,
-			"--accordion-radius-left": borderRadius.left,
+			"--accordion-radius-top": borderRadius.top || "8px",
+			"--accordion-radius-right": borderRadius.right || "8px",
+			"--accordion-radius-bottom": borderRadius.bottom || "8px",
+			"--accordion-radius-left": borderRadius.left || "8px",
 
 			// Icon
-			"--accordion-icon-size": iconSize,
-			"--accordion-icon-color": iconColor.normal,
-			"--accordion-icon-active-color": iconColor.active,
+			"--accordion-icon-size": iconSize || "24px",
+			"--accordion-icon-color": iconColor.normal || "#000000",
+			"--accordion-icon-active-color": iconColor.active || "",
 
 			// Font
-			"--accordion-heading-fontsize": fontSize.heading,
-			"--accordion-heading-fontweight": fontSize.headingWeight,
-			"--accordion-heading-lineheight": fontSize.headerLineHeight,
-			"--accordion-heading-letterspacing": fontSize.headerLetterSpacing,
-			"--accordion-content-fontsize": fontSize.content,
+			"--accordion-heading-fontsize": fontSize.heading || "22px",
+			"--accordion-heading-fontweight": fontSize.headingWeight || "500",
+			"--accordion-heading-lineheight": fontSize.headerLineHeight || "1.2",
+			"--accordion-heading-letterspacing": fontSize.headerLetterSpacing || "normal",
+			"--accordion-content-fontsize": fontSize.content || "16px",
 		},
 		"data-multiple": multiple,
 	});

@@ -2,12 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "custom-blocks/accordion-item",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"title": "Accordion Item",
 	"parent": ["custom-blocks/accordion"],
 	"category": "widgets",
-	"icon": "smiley",
-	"description": "Example block scaffolded with Create Block tool.",
+	"description": "An individual accordion section with a customizable heading and expandable inner content.",
 	"example": {},
 	"attributes": {
 		"headingTextAlign": { "type": "string" },
@@ -36,7 +35,6 @@
 		"customAccordionIcons",
 		"iconType",
 		"headingTag",
-		"iconColor",
 		"headingTextAlign"
 	],
 	"textdomain": "my-custom-blocks",

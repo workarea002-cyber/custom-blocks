@@ -128,6 +128,7 @@
 			.accordion-trigger {
 				background-color: var(--accordion-active-bg);
 				color: var(--accordion-active-header-color);
+				border-radius: 0;
 
 				.accordion-icon-wrap {
 					.open-icon {

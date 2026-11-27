@@ -1,8 +1,3 @@
-/**
- * Retrieves the translation of text.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-i18n/
- */
 import { useSelect } from "@wordpress/data";
 
 /**
@@ -17,15 +12,9 @@ import {
 	useInnerBlocksProps,
 } from "@wordpress/block-editor";
 import { useEffect } from "react";
-import { Icons } from "../accordion/constants";
+import { Icons } from "../constants";
 import metadata from "./block.json";
 
-/**
- * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
- * Those files can contain any CSS code that gets applied to the editor.
- *
- * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
- */
 /**
  * The edit function describes the structure of your block in the context of the
  * editor. This represents what the editor will render when the block is used.
@@ -36,7 +25,7 @@ import metadata from "./block.json";
  */
 
 const Icon = ({ type, url, className }) => {
-	if (type === "default") {
+	if (!type || type === "default") {
 		return (
 			<span className={className} dangerouslySetInnerHTML={{ __html: url }} />
 		);
@@ -50,25 +39,27 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 		headingContent,
 		headingTextAlign,
 		headTag,
-		accordionIcon,
+		accordionIcon = {},
 		iconType,
 		blockId,
 	} = attributes;
 
 	const {
-		defaultAccordionIcons: defaultIconContext,
-		customAccordionIcons: customIconContext,
-		iconType: iconTypeContext,
-		headingTag: headingTagContext,
-		headingTextAlign: headingTextAlignContext
+		defaultAccordionIcons: defaultIconContext = {},
+		customAccordionIcons: customIconContext = {},
+		iconType: iconTypeContext = "default",
+		headingTag: headingTagContext = "h3",
+		headingTextAlign: headingTextAlignContext = "left"
 	} = context;
 
 	const hasDuplicateBlockId = useSelect((select) => {
 		if (!blockId) return false;
 
-		const getAllBlocks = (blocks) => blocks.flatMap((block) => [
-			block, ...getAllBlocks(block.innerBlocks || [])
-		])
+		const getAllBlocks = (blocks) => {
+			return blocks.flatMap((block) => [
+				block, ...getAllBlocks(block.innerBlocks || [])
+			])
+		}
 
 		const allBlocks = getAllBlocks(select("core/block-editor").getBlocks())
 
@@ -97,16 +88,16 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 		}
 
 		if (iconTypeContext === "custom") {
-			openUrl = customIconContext.openUrl;
-			closeUrl = customIconContext.closeUrl;
+			openUrl = customIconContext.openUrl || "";
+			closeUrl = customIconContext.closeUrl || "";
 		} else {
-			openUrl = Icons.find((i) => i.id === defaultIconContext.openId)?.svg;
-			closeUrl = Icons.find((i) => i.id === defaultIconContext.closeId)?.svg;
+			openUrl = Icons.find((i) => i.id === defaultIconContext.openId)?.svg || "";
+			closeUrl = Icons.find((i) => i.id === defaultIconContext.closeId)?.svg || "";
 		}
 
 		if (
-			accordionIcon.openUrl !== openUrl ||
-			accordionIcon.closeUrl !== closeUrl
+			accordionIcon?.openUrl !== openUrl ||
+			accordionIcon?.closeUrl !== closeUrl
 		) {
 			setAttributes({
 				accordionIcon: {

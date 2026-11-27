@@ -19,6 +19,7 @@ import { registerBlockType } from "@wordpress/blocks";
 import Edit from "./edit";
 import save from "./save";
 import metadata from "./block.json";
+import { AccordionItemIcon } from "../components/AccordionIcons";
 
 /**
  * Every block starts by registering a new block type definition.
@@ -35,4 +36,5 @@ registerBlockType(metadata.name, {
 	 * @see ./save.js
 	 */
 	save,
+	icon: <AccordionItemIcon />
 });
