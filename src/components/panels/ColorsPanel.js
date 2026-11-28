@@ -26,8 +26,10 @@ export default function ColorsPanel({
         setVisibleControl((prev) => (prev === label ? null : label));
     };
 
-    const renderColorControls = (controls, values, attributeName) => (
+    const renderColorControls = (title, controls, values, attributeName) => (
         <VStack direction="column">
+            <Text>{title}</Text>
+
             {controls.map(({ label, attribute }) => (
                 <Button
                     key={attribute}
@@ -67,12 +69,14 @@ export default function ColorsPanel({
     return (
         <PanelBody title="Colors" initialOpen={false}>
             {renderColorControls(
+                "Background Color",
                 bgColorControl,
                 backgroundColor,
                 "backgroundColor"
             )}
 
             {renderColorControls(
+                "Text Color",
                 textColorControl,
                 textColor,
                 "textColor"

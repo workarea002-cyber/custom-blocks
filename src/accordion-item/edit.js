@@ -12,8 +12,9 @@ import {
 	useInnerBlocksProps,
 } from "@wordpress/block-editor";
 import { useEffect } from "react";
-import { Icons } from "../constants";
+import { getAccordionIcon, Icons } from "../constants";
 import metadata from "./block.json";
+import Icon from "../components/Icon";
 
 /**
  * The edit function describes the structure of your block in the context of the
@@ -23,16 +24,6 @@ import metadata from "./block.json";
  *
  * @return {Element} Element to render.
  */
-
-const Icon = ({ type, url, className }) => {
-	if (!type || type === "default") {
-		return (
-			<span className={className} dangerouslySetInnerHTML={{ __html: url }} />
-		);
-	}
-
-	return <img className={className} src={url} alt="" width={24} height={24} />;
-};
 
 export default function Edit({ attributes, setAttributes, context, clientId }) {
 	const {
@@ -91,8 +82,8 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
 			openUrl = customIconContext.openUrl || "";
 			closeUrl = customIconContext.closeUrl || "";
 		} else {
-			openUrl = Icons.find((i) => i.id === defaultIconContext.openId)?.svg || "";
-			closeUrl = Icons.find((i) => i.id === defaultIconContext.closeId)?.svg || "";
+			openUrl = getAccordionIcon(defaultIconContext.openId);
+			closeUrl = getAccordionIcon(defaultIconContext.closeId);
 		}
 
 		if (

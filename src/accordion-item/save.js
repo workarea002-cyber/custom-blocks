@@ -5,6 +5,7 @@
  * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-block-editor/#useblockprops
  */
 import { InnerBlocks, RichText, useBlockProps } from "@wordpress/block-editor";
+import Icon from "../components/Icon";
 /**
  * The save function defines the way in which the different attributes should
  * be combined into the final markup, which is then serialized by the block
@@ -14,16 +15,6 @@ import { InnerBlocks, RichText, useBlockProps } from "@wordpress/block-editor";
  *
  * @return {Element} Element to render.
  */
-
-const Icon = ({ type, url, className }) => {
-	if (!type || type === "default") {
-		return (
-			<span className={className} dangerouslySetInnerHTML={{ __html: url }} />
-		);
-	}
-
-	return <img className={className} src={url} alt="" width={24} height={24} />;
-};
 
 export default function save({ attributes }) {
 	const { headTag, headingContent, headingTextAlign, accordionIcon = {}, iconType, blockId } =
